@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 // SHADCN UI
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
+import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar"
 import { AppSidebar } from "@/components/app-sidebar"
+import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
 	title: "Pennywise",
@@ -19,11 +20,13 @@ export default function RootLayout({
 		<html>
 			<body>
 				<SidebarProvider>
-					<AppSidebar />
-					<main>
-						<SidebarTrigger />
-						{children}
-					</main>
+					<AppSidebar variant="inset"/>
+					<SidebarInset>
+						<SiteHeader />
+						<main>
+							{children}
+						</main>
+					</SidebarInset>
 				</SidebarProvider>
 			</body>
 		</html>

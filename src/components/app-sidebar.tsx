@@ -1,6 +1,7 @@
 // SHADCN
 import {
     Sidebar,
+    SidebarHeader,
     SidebarContent,
     SidebarGroup,
     SidebarGroupContent,
@@ -25,18 +26,29 @@ import { ChevronUp, User2 } from "lucide-react";
 import Link from "next/link"
 
 // CONSTANTS
-import { NAV_CONSTANTS, NAV_FOOTER_CONSTANTS } from "@/utils/NavConstants"
+import { NAV_CONSTANTS } from "@/utils/NavConstants"
 
-export function AppSidebar() {
+export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     return (
-        <Sidebar>
+        <Sidebar collapsible="offcanvas" {...props}>
+            <SidebarHeader>
+                <SidebarMenu>
+                <SidebarMenuItem>
+                    <SidebarMenuButton asChild className="data-[slot=sidebar-menu-button]:!p-1.5">
+                        <a href="#">
+                            <span className="text-base font-semibold">PennyWise</span>
+                        </a>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+                </SidebarMenu>
+            </SidebarHeader>
             <SidebarContent>
                 <SidebarGroup>
-                    <SidebarGroupLabel>PennyWise</SidebarGroupLabel>
                     <SidebarGroupContent>
                         <SidebarMenu>
-                            {NAV_CONSTANTS.map((item) => (
-                                <SidebarMenuItem key={item.label}>
+                            {NAV_CONSTANTS.map((item) => {
+                                if(!item.isFooterNav){
+                                    return <SidebarMenuItem key={item.label}>
                                     <SidebarMenuButton asChild>
                                         <Link href={item.url}>
                                             <item.icon />
@@ -44,7 +56,8 @@ export function AppSidebar() {
                                         </Link>
                                     </SidebarMenuButton>
                                 </SidebarMenuItem>
-                            ))}
+                                }
+                            })}
                         </SidebarMenu>
                     </SidebarGroupContent>
                 </SidebarGroup>
@@ -60,11 +73,15 @@ export function AppSidebar() {
                         </SidebarMenuButton>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent side="top" className="w-[--radix-popper-anchor-width]">
-                            {NAV_FOOTER_CONSTANTS.map((nav) => <Link href={nav.url}>
-                                <DropdownMenuItem key={nav.label}>
-                                    <span>{nav.label}</span>
-                                </DropdownMenuItem>
-                            </Link>)}
+                            {NAV_CONSTANTS.map((nav) => {
+                                if (nav.isFooterNav){
+                                    return <Link href={nav.url}>
+                                        <DropdownMenuItem key={nav.label}>
+                                            <span>{nav.label}</span>
+                                        </DropdownMenuItem>
+                                    </Link>
+                                }
+                            })}
                         </DropdownMenuContent>
                     </DropdownMenu>
                     </SidebarMenuItem>
