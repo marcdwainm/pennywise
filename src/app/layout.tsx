@@ -19,13 +19,14 @@ export default function RootLayout({
 }>) {
 	return (
 		<html lang="en" suppressHydrationWarning>
-			<ThemeProvider
-				attribute="class"
-				defaultTheme="light"
-				enableSystem
-				disableTransitionOnChange
-			>
+			
 				<body>
+					<ThemeProvider
+						attribute="class"
+						defaultTheme="light"
+						enableSystem
+						disableTransitionOnChange
+					>
 					<SidebarProvider>
 						<AppSidebar variant="inset"/>
 						<SidebarInset>
@@ -35,8 +36,8 @@ export default function RootLayout({
 							</main>
 						</SidebarInset>
 					</SidebarProvider>
+		  			</ThemeProvider>
 				</body>
-		  	</ThemeProvider>
 		</html>
 	);
 }
