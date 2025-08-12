@@ -2,16 +2,25 @@
 
 // NEXTJS
 import { usePathname } from "next/navigation";
+import { useTheme } from "next-themes"
 
 // SHADCN
-import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { SidebarTrigger } from"@/components/ui/sidebar"
+import { Toggle } from "@/components/ui/toggle"
 
 // CONSTANTS
 import { NAV_CONSTANTS } from "@/utils/NavConstants"
 
+// ICONS
+import { Moon, Sun } from "lucide-react"
+
 export function SiteHeader() {
+
+    // THEME
+    const { setTheme } = useTheme()
+
+    // NAVIGATION
     const pathname = usePathname()
     const currentNav = NAV_CONSTANTS.find((item) => item.url === pathname)
 
@@ -24,6 +33,9 @@ export function SiteHeader() {
                     className="mx-2 data-[orientation=vertical]:h-4"
                 />
                 <h1 className="text-base font-medium">{currentNav?.label ?? "Page Title"}</h1>
+                <div className="ml-auto flex items-center gap-2">
+                    <Toggle onClick={() => setTheme((mode) => "light" === mode ? "dark" : "light")}><Moon /></Toggle>
+                </div>
             </div>
         </header>
     )

@@ -5,6 +5,7 @@ import "./globals.css";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar"
 import { AppSidebar } from "@/components/app-sidebar"
 import { SiteHeader } from "@/components/site-header";
+import { ThemeProvider } from "@/components/theme-provider"
 
 export const metadata: Metadata = {
 	title: "Pennywise",
@@ -17,18 +18,25 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html>
-			<body>
-				<SidebarProvider>
-					<AppSidebar variant="inset"/>
-					<SidebarInset>
-						<SiteHeader />
-						<main>
-							{children}
-						</main>
-					</SidebarInset>
-				</SidebarProvider>
-			</body>
+		<html lang="en" suppressHydrationWarning>
+			<ThemeProvider
+				attribute="class"
+				defaultTheme="light"
+				enableSystem
+				disableTransitionOnChange
+			>
+				<body>
+					<SidebarProvider>
+						<AppSidebar variant="inset"/>
+						<SidebarInset>
+							<SiteHeader />
+							<main>
+								{children}
+							</main>
+						</SidebarInset>
+					</SidebarProvider>
+				</body>
+		  	</ThemeProvider>
 		</html>
 	);
 }
