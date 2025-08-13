@@ -7,7 +7,7 @@ type PageWrapperProps = {
 
 export function PageWrapper({ children }: PageWrapperProps) {
     return (
-        <div className="flex flex-col gap-4 p-10 md:gap-6 md:p-15">
+        <div className="flex flex-col gap-4 p-5 md:gap-6 md:p-10">
             {children}
         </div>
     )
