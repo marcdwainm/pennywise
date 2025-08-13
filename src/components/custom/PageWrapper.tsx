@@ -1,3 +1,4 @@
+// REACT
 import { ReactNode } from "react";
 
 type PageWrapperProps = {
@@ -9,5 +10,5 @@ export function PageWrapper({ children }: PageWrapperProps) {
         <div className="flex flex-col gap-4 p-10 md:gap-6 md:p-15">
             {children}
         </div>
-    );
+    )
 }
