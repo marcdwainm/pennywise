@@ -19,7 +19,7 @@ export function WalletsSection(){
 
     const [view, setView] = useState('grid')
 
-    const handleViewChange = (value) => {
+    const handleViewChange = (value:string) => {
         setView(value)
     }
 

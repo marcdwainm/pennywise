@@ -18,13 +18,11 @@ type CardProps = {
 }
 
 export function WalletCard({ walletName, amount, currency, transactionNumber, selected } : CardProps) {
-    return <Card>
-        <CardHeader>
-            <CardDescription className="font-bold">{walletName}</CardDescription>
-            <CardTitle className="text-2xl font-semibold tabular-nums">
-                <span>{currency.code} {amount}</span>
-            </CardTitle>
-            <CardDescription>{transactionNumber} transactions</CardDescription>
-        </CardHeader>
+    return <Card className="w-[250px] px-5 py-3 gap-0">
+        <CardDescription className="font-bold">{walletName}</CardDescription>
+        <CardTitle className="text-2xl font-semibold tabular-nums">
+            <span>{currency.code} {amount}</span>
+        </CardTitle>
+        <CardDescription>{transactionNumber} transactions</CardDescription>
     </Card>
 }

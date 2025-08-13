@@ -7,8 +7,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 
-import { Circle } from "lucide-react"
+import { Circle, CirclePlus } from "lucide-react"
 
 // COMPONENTS
 import { WalletCard } from "./WalletCard"
@@ -65,9 +66,16 @@ const dummyWallets = [{
 }]
 
 export function WalletCards({ view }: CardsProps) {
-    return view === 'grid' ? <div className="grid xl:grid-cols-5 grid-cols-2 gap-4">
-        {dummyWallets.map(({walletName, amount, currency, transactionNumber, color, selected}) => <WalletCard walletName={walletName} amount={amount} currency={currency} transactionNumber={transactionNumber} selected={selected} />)}
-    </div> : <Card className="flex flex-col p-5 gap-5">
+    return view === 'grid' ? <ScrollArea className="w-full rounded-md border whitespace-nowrap">
+            <div className="flex w-max space-x-4 p-4">
+                {dummyWallets.map(({walletName, amount, currency, transactionNumber, color, selected}) => <WalletCard walletName={walletName} amount={amount} currency={currency} transactionNumber={transactionNumber} selected={selected} />)}
+                <Card className="w-[250px] px-5 py-3 gap-1 flex justify-center items-center cursor-pointer bg-accent-foreground">
+                    <CirclePlus className="text-muted-foreground"/>
+                    <CardDescription className="text-muted-foreground">Add a Wallet</CardDescription>
+                </Card>
+            </div>
+            <ScrollBar orientation="horizontal" />
+        </ScrollArea> : <Card className="flex flex-col p-5 gap-5">
         {dummyWallets.map(({walletName, amount, currency, transactionNumber, color, selected}) => {
             return <div className="flex justify-between items-center">
                 <div className="flex gap-5 items-center">

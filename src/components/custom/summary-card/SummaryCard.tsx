@@ -21,13 +21,11 @@ const textColorMapping = {
 }
 
 export function SummaryCard({ title, amount, currency, transactionNumber } : CardProps) {
-    return <Card className="text-center">
-        <CardHeader>
-            <CardTitle className="">{title}</CardTitle>
-            <CardTitle className="text-2xl font-semibold tabular-nums">
-                <span className={textColorMapping[title]}>{currency.code} {amount}</span>
-            </CardTitle>
-            <CardDescription>{transactionNumber} transactions</CardDescription>
-        </CardHeader>
+    return <Card className="text-center gap-1">
+        <CardTitle className="">{title}</CardTitle>
+        <CardTitle className="text-2xl font-semibold tabular-nums">
+            <span className={textColorMapping[title]}>{currency.code} {amount}</span>
+        </CardTitle>
+        <CardDescription>{transactionNumber} transactions</CardDescription>
     </Card>
 }
