@@ -68,7 +68,7 @@ const dummyWallets = [{
 export function WalletCards({ view }: CardsProps) {
     return view === 'grid' ? <ScrollArea className="w-full rounded-md border whitespace-nowrap">
             <div className="flex w-max space-x-4 p-4">
-                {dummyWallets.map(({walletName, amount, currency, transactionNumber, color, selected}) => <WalletCard walletName={walletName} amount={amount} currency={currency} transactionNumber={transactionNumber} selected={selected} />)}
+                {dummyWallets.map(({walletName, amount, currency, transactionNumber, color, selected}) => <WalletCard key={walletName} walletName={walletName} amount={amount} currency={currency} transactionNumber={transactionNumber} selected={selected} />)}
                 <Card className="w-[250px] px-5 py-3 gap-1 flex justify-center items-center cursor-pointer bg-accent">
                     <CirclePlus className="text-muted-foreground"/>
                     <CardDescription className="text-muted-foreground">Add a Wallet</CardDescription>

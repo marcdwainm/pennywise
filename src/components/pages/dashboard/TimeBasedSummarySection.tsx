@@ -119,7 +119,7 @@ export function TimeBasedSummarySection() {
                 </ToggleGroupItem>
             </ToggleGroup>
         </div>
-        <ChartContainer config={chartConfig} className="h-[20rem] w-full">
+        <ChartContainer config={chartConfig} className="h-[16rem] w-full">
             <BarChart accessibilityLayer data={chartData}>
                 <CartesianGrid vertical={false} />
                 <XAxis
@@ -128,8 +128,8 @@ export function TimeBasedSummarySection() {
                     tickMargin={10}
                     axisLine={false}
                 />
-                <ChartTooltip content={<ChartTooltipContent />} />
                 <ChartLegend content={<ChartLegendContent />} />
+                <ChartTooltip content={<ChartTooltipContent />} />
                 <Bar dataKey="income" fill="var(--color-destructive)" radius={4} />
                 <Bar dataKey="expense" fill="var(--color-chart-2)" radius={4} />
             </BarChart>
